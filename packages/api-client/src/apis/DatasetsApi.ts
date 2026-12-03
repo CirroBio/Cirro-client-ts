@@ -49,6 +49,11 @@ import {
     SampleSheetsToJSON,
 } from '../models/SampleSheets';
 import {
+    type Tag,
+    TagFromJSON,
+    TagToJSON,
+} from '../models/Tag';
+import {
     type UpdateDatasetRequest,
     UpdateDatasetRequestFromJSON,
     UpdateDatasetRequestToJSON,
@@ -121,6 +126,12 @@ export interface UpdateDatasetOperationRequest {
     projectId: string;
     datasetId: string;
     updateDatasetRequest: UpdateDatasetRequest;
+}
+
+export interface UpdateDatasetTagsRequest {
+    projectId: string;
+    datasetId: string;
+    tag: Array<Tag>;
 }
 
 export interface UploadDatasetOperationRequest {
@@ -848,6 +859,78 @@ export class DatasetsApi extends runtime.BaseAPI {
     async updateDataset(requestParameters: UpdateDatasetOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DatasetDetail> {
         const response = await this.updateDatasetRaw(requestParameters, initOverrides);
         return await response.value();
+    }
+
+    /**
+     * Creates request options for updateDatasetTags without sending the request
+     */
+    async updateDatasetTagsRequestOpts(requestParameters: UpdateDatasetTagsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling updateDatasetTags().'
+            );
+        }
+
+        if (requestParameters['datasetId'] == null) {
+            throw new runtime.RequiredError(
+                'datasetId',
+                'Required parameter "datasetId" was null or undefined when calling updateDatasetTags().'
+            );
+        }
+
+        if (requestParameters['tag'] == null) {
+            throw new runtime.RequiredError(
+                'tag',
+                'Required parameter "tag" was null or undefined when calling updateDatasetTags().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("accessToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/projects/{projectId}/datasets/{datasetId}:tags`;
+        urlPath = urlPath.replace('{projectId}', encodeURIComponent(String(requestParameters['projectId'])));
+        urlPath = urlPath.replace('{datasetId}', encodeURIComponent(String(requestParameters['datasetId'])));
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: requestParameters['tag']!.map(TagToJSON),
+        };
+    }
+
+    /**
+     * Sets tags on a dataset, leaving other dataset fields unchanged
+     * Set dataset tags
+     */
+    async updateDatasetTagsRaw(requestParameters: UpdateDatasetTagsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.updateDatasetTagsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Sets tags on a dataset, leaving other dataset fields unchanged
+     * Set dataset tags
+     */
+    async updateDatasetTags(requestParameters: UpdateDatasetTagsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.updateDatasetTagsRaw(requestParameters, initOverrides);
     }
 
     /**

@@ -22,7 +22,7 @@
         },
         "additionalProperties": {
           "npmName": "@cirrobio/api-client",
-          "npmVersion": "0.14.13",
+          "npmVersion": "0.14.14",
           "author": "CirroBio",
           "stringEnums": true,
           "supportsES6": true

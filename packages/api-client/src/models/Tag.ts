@@ -20,12 +20,6 @@ import { mapValues } from '../runtime';
  */
 export interface Tag {
     /**
-     * Whether the tag value is editable
-     * @type {boolean}
-     * @memberof Tag
-     */
-    editable?: boolean;
-    /**
      * 
      * @type {string}
      * @memberof Tag
@@ -58,7 +52,6 @@ export function TagFromJSONTyped(json: any, ignoreDiscriminator: boolean): Tag {
     }
     return {
         
-        'editable': json['editable'] == null ? undefined : json['editable'],
         'key': json['key'] == null ? undefined : json['key'],
         'value': json['value'],
     };
@@ -75,7 +68,6 @@ export function TagToJSONTyped(value?: Tag | null, ignoreDiscriminator: boolean 
 
     return {
         
-        'editable': value['editable'],
         'key': value['key'],
         'value': value['value'],
     };
