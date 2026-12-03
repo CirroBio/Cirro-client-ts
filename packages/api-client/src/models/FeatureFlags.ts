@@ -84,6 +84,12 @@ export interface FeatureFlags {
      * @type {boolean}
      * @memberof FeatureFlags
      */
+    mcpEnabled: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof FeatureFlags
+     */
     sharedFilesystemsEnabled: boolean;
     /**
      * 
@@ -131,6 +137,7 @@ export function instanceOfFeatureFlags(value: object): value is FeatureFlags {
     if (!('machineAuthEnabled' in value) || value['machineAuthEnabled'] === undefined) return false;
     if (!('sheetsEnabled' in value) || value['sheetsEnabled'] === undefined) return false;
     if (!('aiEnabled' in value) || value['aiEnabled'] === undefined) return false;
+    if (!('mcpEnabled' in value) || value['mcpEnabled'] === undefined) return false;
     if (!('sharedFilesystemsEnabled' in value) || value['sharedFilesystemsEnabled'] === undefined) return false;
     if (!('customWorkspaceRolesEnabled' in value) || value['customWorkspaceRolesEnabled'] === undefined) return false;
     if (!('orcidIntegrationEnabled' in value) || value['orcidIntegrationEnabled'] === undefined) return false;
@@ -160,6 +167,7 @@ export function FeatureFlagsFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'machineAuthEnabled': json['machineAuthEnabled'],
         'sheetsEnabled': json['sheetsEnabled'],
         'aiEnabled': json['aiEnabled'],
+        'mcpEnabled': json['mcpEnabled'],
         'sharedFilesystemsEnabled': json['sharedFilesystemsEnabled'],
         'customWorkspaceRolesEnabled': json['customWorkspaceRolesEnabled'],
         'orcidIntegrationEnabled': json['orcidIntegrationEnabled'],
@@ -190,6 +198,7 @@ export function FeatureFlagsToJSONTyped(value?: FeatureFlags | null, ignoreDiscr
         'machineAuthEnabled': value['machineAuthEnabled'],
         'sheetsEnabled': value['sheetsEnabled'],
         'aiEnabled': value['aiEnabled'],
+        'mcpEnabled': value['mcpEnabled'],
         'sharedFilesystemsEnabled': value['sharedFilesystemsEnabled'],
         'customWorkspaceRolesEnabled': value['customWorkspaceRolesEnabled'],
         'orcidIntegrationEnabled': value['orcidIntegrationEnabled'],
