@@ -37,6 +37,8 @@
   "resolutions": {
     "glob": "14.0.8",
     "basic-ftp": "^6.2.6",
+    "test-exclude": "^8.0.0",
+    "minimatch@^10.2.2": "^11.0.10",
     "js-yaml": "4.3.2",
     "yaml": "^1.10.3",
     "handlebars": "^4.7.10",
