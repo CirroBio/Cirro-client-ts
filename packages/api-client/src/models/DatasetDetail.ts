@@ -110,7 +110,7 @@ export interface DatasetDetail {
      */
     sourceDatasets: Array<NamedItem>;
     /**
-     * The datasets this dataset copied its files from, if it is a copy
+     * The datasets this dataset copied its files from, empty if it is not a copy
      * @type {Array<DatasetCopyOrigin>}
      * @memberof DatasetDetail
      */
