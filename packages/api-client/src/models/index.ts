@@ -45,7 +45,6 @@ export * from './CostComponent';
 export * from './CostResponse';
 export * from './CostSource';
 export * from './CreateProjectAccessRequest';
-export * from './CreateReferenceRequest';
 export * from './CreateResponse';
 export * from './CustomPipelineSettings';
 export * from './CustomProcessInput';

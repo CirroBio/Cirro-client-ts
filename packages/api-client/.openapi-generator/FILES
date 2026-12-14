@@ -72,7 +72,6 @@ src/models/CostComponent.ts
 src/models/CostResponse.ts
 src/models/CostSource.ts
 src/models/CreateProjectAccessRequest.ts
-src/models/CreateReferenceRequest.ts
 src/models/CreateResponse.ts
 src/models/CustomPipelineSettings.ts
 src/models/CustomProcessInput.ts

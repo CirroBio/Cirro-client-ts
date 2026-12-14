@@ -14,11 +14,6 @@
 
 import * as runtime from '../runtime';
 import {
-    type CreateReferenceRequest,
-    CreateReferenceRequestFromJSON,
-    CreateReferenceRequestToJSON,
-} from '../models/CreateReferenceRequest';
-import {
     type Reference,
     ReferenceFromJSON,
     ReferenceToJSON,
@@ -28,15 +23,6 @@ import {
     ReferenceTypeFromJSON,
     ReferenceTypeToJSON,
 } from '../models/ReferenceType';
-
-export interface CreateProjectReferenceRequest {
-    projectId: string;
-    createReferenceRequest: CreateReferenceRequest;
-}
-
-export interface DeleteProjectReferenceRequest {
-    projectId: string;
-}
 
 export interface GetReferencesForProjectRequest {
     projectId: string;
@@ -52,126 +38,8 @@ export interface RefreshProjectReferencesRequest {
 export class ReferencesApi extends runtime.BaseAPI {
 
     /**
-     * Creates request options for createProjectReference without sending the request
-     */
-    async createProjectReferenceRequestOpts(requestParameters: CreateProjectReferenceRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['projectId'] == null) {
-            throw new runtime.RequiredError(
-                'projectId',
-                'Required parameter "projectId" was null or undefined when calling createProjectReference().'
-            );
-        }
-
-        if (requestParameters['createReferenceRequest'] == null) {
-            throw new runtime.RequiredError(
-                'createReferenceRequest',
-                'Required parameter "createReferenceRequest" was null or undefined when calling createProjectReference().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("accessToken", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-
-        let urlPath = `/projects/{projectId}/references`;
-        urlPath = urlPath.replace('{projectId}', encodeURIComponent(String(requestParameters['projectId'])));
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: CreateReferenceRequestToJSON(requestParameters['createReferenceRequest']),
-        };
-    }
-
-    /**
-     * Creates a reference
-     * Create project reference
-     */
-    async createProjectReferenceRaw(requestParameters: CreateProjectReferenceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Reference>> {
-        const requestOptions = await this.createProjectReferenceRequestOpts(requestParameters);
-        const response = await this.request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ReferenceFromJSON(jsonValue));
-    }
-
-    /**
-     * Creates a reference
-     * Create project reference
-     */
-    async createProjectReference(requestParameters: CreateProjectReferenceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Reference> {
-        const response = await this.createProjectReferenceRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for deleteProjectReference without sending the request
-     */
-    async deleteProjectReferenceRequestOpts(requestParameters: DeleteProjectReferenceRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['projectId'] == null) {
-            throw new runtime.RequiredError(
-                'projectId',
-                'Required parameter "projectId" was null or undefined when calling deleteProjectReference().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("accessToken", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-
-        let urlPath = `/projects/{projectId}/references`;
-        urlPath = urlPath.replace('{projectId}', encodeURIComponent(String(requestParameters['projectId'])));
-
-        return {
-            path: urlPath,
-            method: 'DELETE',
-            headers: headerParameters,
-            query: queryParameters,
-        };
-    }
-
-    /**
-     * Deletes a reference
-     * Delete project reference
-     */
-    async deleteProjectReferenceRaw(requestParameters: DeleteProjectReferenceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
-        const requestOptions = await this.deleteProjectReferenceRequestOpts(requestParameters);
-        const response = await this.request(requestOptions, initOverrides);
-
-        return new runtime.VoidApiResponse(response);
-    }
-
-    /**
-     * Deletes a reference
-     * Delete project reference
-     */
-    async deleteProjectReference(requestParameters: DeleteProjectReferenceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
-        await this.deleteProjectReferenceRaw(requestParameters, initOverrides);
-    }
-
-    /**
      * Creates request options for getReferenceTypes without sending the request
+     * @deprecated
      */
     async getReferenceTypesRequestOpts(): Promise<runtime.RequestOpts> {
         const queryParameters: any = {};
@@ -200,6 +68,7 @@ export class ReferencesApi extends runtime.BaseAPI {
     /**
      * List available reference types
      * Get reference types
+     * @deprecated
      */
     async getReferenceTypesRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ReferenceType>>> {
         const requestOptions = await this.getReferenceTypesRequestOpts();
@@ -211,6 +80,7 @@ export class ReferencesApi extends runtime.BaseAPI {
     /**
      * List available reference types
      * Get reference types
+     * @deprecated
      */
     async getReferenceTypes(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ReferenceType>> {
         const response = await this.getReferenceTypesRaw(initOverrides);
@@ -219,6 +89,7 @@ export class ReferencesApi extends runtime.BaseAPI {
 
     /**
      * Creates request options for getReferences without sending the request
+     * @deprecated
      */
     async getReferencesRequestOpts(): Promise<runtime.RequestOpts> {
         const queryParameters: any = {};
@@ -247,6 +118,7 @@ export class ReferencesApi extends runtime.BaseAPI {
     /**
      * List available references (available to everyone)
      * Get global references
+     * @deprecated
      */
     async getReferencesRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Reference>>> {
         const requestOptions = await this.getReferencesRequestOpts();
@@ -258,6 +130,7 @@ export class ReferencesApi extends runtime.BaseAPI {
     /**
      * List available references (available to everyone)
      * Get global references
+     * @deprecated
      */
     async getReferences(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<Reference>> {
         const response = await this.getReferencesRaw(initOverrides);
@@ -266,6 +139,7 @@ export class ReferencesApi extends runtime.BaseAPI {
 
     /**
      * Creates request options for getReferencesForProject without sending the request
+     * @deprecated
      */
     async getReferencesForProjectRequestOpts(requestParameters: GetReferencesForProjectRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['projectId'] == null) {
@@ -302,6 +176,7 @@ export class ReferencesApi extends runtime.BaseAPI {
     /**
      * List available references for a given project
      * Get project references
+     * @deprecated
      */
     async getReferencesForProjectRaw(requestParameters: GetReferencesForProjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Reference>>> {
         const requestOptions = await this.getReferencesForProjectRequestOpts(requestParameters);
@@ -313,6 +188,7 @@ export class ReferencesApi extends runtime.BaseAPI {
     /**
      * List available references for a given project
      * Get project references
+     * @deprecated
      */
     async getReferencesForProject(requestParameters: GetReferencesForProjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<Reference>> {
         const response = await this.getReferencesForProjectRaw(requestParameters, initOverrides);

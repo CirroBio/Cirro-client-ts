@@ -197,6 +197,12 @@ export interface SheetDetail {
      */
     totalRowCount?: number | null;
     /**
+     * S3 path of the sheet's cached Parquet file, in the originating project's bucket. Null until a file is built; it can briefly lag the latest edits.
+     * @type {string}
+     * @memberof SheetDetail
+     */
+    cachedFilePath?: string | null;
+    /**
      * Current table schema version (starts at 0). Used for optimistic concurrency control. New tables can omit this, but updates should include this to prevent overwriting due to stale table schema metadata.
      * @type {number}
      * @memberof SheetDetail
@@ -286,6 +292,7 @@ export function SheetDetailFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'createdAt': (new Date(json['createdAt'])),
         'updatedAt': (new Date(json['updatedAt'])),
         'totalRowCount': json['totalRowCount'] == null ? undefined : json['totalRowCount'],
+        'cachedFilePath': json['cachedFilePath'] == null ? undefined : json['cachedFilePath'],
         'schemaVersionId': json['schemaVersionId'] == null ? undefined : json['schemaVersionId'],
         'minSnapshotsToKeep': json['minSnapshotsToKeep'] == null ? undefined : json['minSnapshotsToKeep'],
         'maxSnapshotAgeHours': json['maxSnapshotAgeHours'] == null ? undefined : json['maxSnapshotAgeHours'],
@@ -326,6 +333,7 @@ export function SheetDetailToJSONTyped(value?: SheetDetail | null, ignoreDiscrim
         'createdAt': value['createdAt'].toISOString(),
         'updatedAt': value['updatedAt'].toISOString(),
         'totalRowCount': value['totalRowCount'],
+        'cachedFilePath': value['cachedFilePath'],
         'schemaVersionId': value['schemaVersionId'],
         'minSnapshotsToKeep': value['minSnapshotsToKeep'],
         'maxSnapshotAgeHours': value['maxSnapshotAgeHours'],
