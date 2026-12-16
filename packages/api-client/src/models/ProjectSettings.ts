@@ -124,6 +124,12 @@ export interface ProjectSettings {
      */
     dragenAmi?: string | null;
     /**
+     * Allows pipelines to invoke Amazon Bedrock models (pipelines)
+     * @type {boolean}
+     * @memberof ProjectSettings
+     */
+    enablePipelineBedrock?: boolean | null;
+    /**
      * vCPU service quota limit for standard instances (workspaces)
      * @type {number}
      * @memberof ProjectSettings
@@ -240,6 +246,7 @@ export function ProjectSettingsFromJSONTyped(json: any, ignoreDiscriminator: boo
         'maxGPUVCPU': json['maxGPUVCPU'] == null ? undefined : json['maxGPUVCPU'],
         'enableDragen': json['enableDragen'] == null ? undefined : json['enableDragen'],
         'dragenAmi': json['dragenAmi'] == null ? undefined : json['dragenAmi'],
+        'enablePipelineBedrock': json['enablePipelineBedrock'] == null ? undefined : json['enablePipelineBedrock'],
         'maxWorkspacesVCPU': json['maxWorkspacesVCPU'] == null ? undefined : json['maxWorkspacesVCPU'],
         'maxWorkspacesGPUVCPU': json['maxWorkspacesGPUVCPU'] == null ? undefined : json['maxWorkspacesGPUVCPU'],
         'maxWorkspacesPerUser': json['maxWorkspacesPerUser'] == null ? undefined : json['maxWorkspacesPerUser'],
@@ -283,6 +290,7 @@ export function ProjectSettingsToJSONTyped(value?: ProjectSettings | null, ignor
         'maxGPUVCPU': value['maxGPUVCPU'],
         'enableDragen': value['enableDragen'],
         'dragenAmi': value['dragenAmi'],
+        'enablePipelineBedrock': value['enablePipelineBedrock'],
         'maxWorkspacesVCPU': value['maxWorkspacesVCPU'],
         'maxWorkspacesGPUVCPU': value['maxWorkspacesGPUVCPU'],
         'maxWorkspacesPerUser': value['maxWorkspacesPerUser'],

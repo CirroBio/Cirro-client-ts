@@ -656,7 +656,7 @@ export class ExecutionApi extends runtime.BaseAPI {
     }
 
     /**
-     * Gets the tasks submitted by the workflow execution
+     * Gets the tasks submitted by the workflow execution. While the execution is running, this list may be incomplete if there are many jobs to check.
      * Get execution tasks
      */
     async getTasksForExecutionRaw(requestParameters: GetTasksForExecutionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Task>>> {
@@ -667,7 +667,7 @@ export class ExecutionApi extends runtime.BaseAPI {
     }
 
     /**
-     * Gets the tasks submitted by the workflow execution
+     * Gets the tasks submitted by the workflow execution. While the execution is running, this list may be incomplete if there are many jobs to check.
      * Get execution tasks
      */
     async getTasksForExecution(requestParameters: GetTasksForExecutionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<Task>> {
